@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grocify | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Grocify home"><span class="brand-mark">✿</span><span>Grocify</span></a>
+      <div class="nav-label">MAIN MENU</div>
+      <nav class="navigation">
+        <a class="nav-link active" href="#dashboard"><span>▦</span>Dashboard</a>
+        <a class="nav-link" href="#inventory"><span>▤</span>Inventory <small>⌄</small></a>
+        <a class="nav-link" href="#orders"><span>▣</span>Orders <small>⌄</small></a>
+        <a class="nav-link" href="#customers"><span>♙</span>Customers <small>⌄</small></a>
+      </nav>
+      <div class="nav-label">OPERATION &amp; PROMOTION</div>
+      <nav class="navigation">
+        <a class="nav-link" href="#delivery"><span>▱</span>Delivery <small>⌄</small></a>
+        <a class="nav-link" href="#promotions"><span>♧</span>Promotions <small>⌄</small></a>
+        <a class="nav-link" href="#analytics"><span>◷</span>Analytics</a>
+      </nav>
+      <div class="nav-label">SETTING &amp; SUPPORT</div>
+      <nav class="navigation">
+        <a class="nav-link" href="#settings"><span>⚙</span>Settings <small>⌄</small></a>
+        <a class="nav-link" href="#notifications"><span>♧</span>Notifications</a>
+        <a class="nav-link" href="#help"><span>ⓘ</span>Help Center</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="avatar">CJ</div><div><strong>Chhabi Jena</strong><small>Administrator</small></div><span class="more">•••</span></div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <form class="search-box" id="searchForm"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search something..."><button type="submit">Search</button></form>
+        <div class="top-actions">
+          <button class="icon-button" title="Notifications">♧<i></i></button>
+          <button class="icon-button" title="Messages">▢</button>
+          <button class="icon-button" title="Settings">⚙</button>
+          <span class="top-divider"></span>
+          <button class="icon-button" id="themeToggle" title="Toggle theme">☾</button>
+          <div class="mini-avatar">CJ</div>
+        </div>
+      </header>
+
+      <section class="welcome-banner">
+        <div><h1>All User Reports for Better Control</h1><p>Get detailed user reports with one click.</p></div>
+        <button class="primary-button" id="reportButton">✦ &nbsp;Generate Auto Reports</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Dashboard summary">
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">▣</span><span class="trend down">↓ 4.5%</span></div><p>Total Sales</p><div class="stat-bottom"><strong>$500K</strong><span class="spark purple-spark">▂▃▅▆▇▅▇</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">▣</span><span class="trend up">↑ 25%</span></div><p>Total Orders</p><div class="stat-bottom"><strong>20K</strong><span class="spark blue-spark">▂▄▃▆▅▇▆</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon pink">♟</span><span class="trend down">↓ 4.5%</span></div><p>Total User</p><div class="stat-bottom"><strong>145K</strong><span class="spark pink-spark">▂▃▅▂▇▃▆</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon green">▰</span><span class="trend up">↑ 25%</span></div><p>Delivery</p><div class="stat-bottom"><strong>45K</strong><span class="spark green-spark">▂▅▃▆▅▇▆</span></div></article>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="panel sales-panel">
+          <div class="panel-heading"><div><h2>Sales Overtime</h2><p class="muted">Your sales performance at a glance</p></div><select id="chartPeriod" aria-label="Chart period"><option value="Daily">Daily</option><option value="Weekly">Weekly</option><option value="Monthly">Monthly</option></select></div>
+          <div class="chart-summary"><div><small>Average sales</small><strong>$44.8K</strong></div><div><small>Previous period</small><strong>$36.2K</strong></div><div><small>Net revenue</small><strong>$29.7K</strong></div><div><small>Pre-drop sales</small><strong>$21.5K</strong></div><div><small>Last sales</small><strong>$14.3K</strong></div></div>
+          <div class="chart-wrap"><div class="y-labels"><span>50K</span><span>40K</span><span>30K</span><span>20K</span><span>10K</span></div><div class="bar-chart" id="barChart" aria-label="Sales chart"><div class="bar" style="--bar:92%"><b>44.8K</b><span>Mon</span></div><div class="bar" style="--bar:77%"><b>36.2K</b><span>Tue</span></div><div class="bar" style="--bar:63%"><b>29.7K</b><span>Wed</span></div><div class="bar highlight" style="--bar:45%"><b>21.5K</b><span>Thu</span></div><div class="bar" style="--bar:31%"><b>14.3K</b><span>Fri</span></div><div class="bar" style="--bar:19%"><b>8.1K</b><span>Sat</span></div></div></div>
+          <div class="chart-note"><span>✦</span><div><strong>What would you like to explore next?</strong><small>Your sales have changed compared to the previous period.</small></div><button id="insightButton">View insights</button></div>
+        </article>
+
+        <article class="panel volume-panel">
+          <div class="panel-heading"><div><h2>Gross Volume</h2><p class="muted">Monthly overview</p></div><select aria-label="Volume period"><option>Monthly</option><option>Weekly</option><option>Daily</option></select></div>
+          <div class="volume-total">$41,540 <span class="trend up">↑ 15%</span></div>
+          <div class="progress-item"><div><span>Cash on Delivery</span><strong>$26,800</strong></div><div class="progress-track"><span class="progress green-progress" style="width:76%"></span></div></div>
+          <div class="progress-item"><div><span>Online Payments</span><strong>$10,400</strong></div><div class="progress-track"><span class="progress blue-progress" style="width:61%"></span></div></div>
+          <div class="progress-item"><div><span>In-Store Purchases</span><strong>$4,340</strong></div><div class="progress-track"><span class="progress pink-progress" style="width:43%"></span></div></div>
+        </article>
+      </section>
+
+      <section class="panel products-panel" id="inventory">
+        <div class="panel-heading products-heading"><div><h2>Product Overview</h2><p class="muted">Manage and monitor your grocery products</p></div><div class="product-tools"><input id="productSearch" type="search" placeholder="⌕  Type product..."><select id="categoryFilter" aria-label="Filter category"><option value="all">All Categories</option><option>Fruits</option><option>Vegetables</option><option>Dairy</option><option>Bakery</option></select><button class="primary-button" id="addProductButton">＋ Add Products</button></div></div>
+        <div class="table-scroll"><table><thead><tr><th>PRODUCT NAME</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="productRows"></tbody></table></div>
+        <div class="table-footer"><span id="productCount">Showing products</span><button class="text-button" id="resetProducts">Reset sample data</button></div>
+      </section>
+      <footer>© 2026 Grocify Dashboard. Designed for better business management.</footer>
+    </main>
+  </div>
+
+  <dialog id="productDialog">
+    <form method="dialog" id="productForm" class="dialog-form">
+      <div class="dialog-heading"><div><h2>Add New Product</h2><p class="muted">Enter the product details below.</p></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Product name<input name="name" required placeholder="e.g. Fresh Apples"></label>
+      <label>Category<select name="category"><option>Fruits</option><option>Vegetables</option><option>Dairy</option><option>Bakery</option></select></label>
+      <div class="form-row"><label>Price ($)<input name="price" type="number" min="0.01" step="0.01" required></label><label>Stock<input name="stock" type="number" min="0" step="1" required></label></div>
+      <button class="primary-button submit-button" type="submit">Save Product</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
